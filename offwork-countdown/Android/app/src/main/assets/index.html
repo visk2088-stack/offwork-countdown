@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="blueberry">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3ff">
+  <title>下班倒计时</title>
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+  <div class="app" id="app" data-mode="ready">
+    <div class="bg-decor" aria-hidden="true">
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <span class="sparkle s1">✦</span>
+      <span class="sparkle s2">✧</span>
+      <span class="sparkle s3">♡</span>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🐋</span>
+        <div class="brand-text">
+          <strong>下班倒计时</strong>
+          <small id="dayPill">周日 · 11/16</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="statsBtn" aria-label="月统计">📊</button>
+        <button class="icon-btn" id="settingsBtn" aria-label="设置">⚙️</button>
+      </div>
+    </header>
+
+    <main class="screen">
+      <p class="greeting" id="greetText">上午好呀，小可爱</p>
+
+      <section class="status">
+        <p class="stage-label" id="stageLabel">弹性上班 09:00 – 10:00</p>
+        <div class="clock" id="clock">--:--:--</div>
+        <div class="done-badge" id="doneBadge" hidden>🎉 下班啦</div>
+        <p class="stage-sub" id="stageSub">09:00 – 10:00 之间打卡都可以</p>
+      </section>
+
+      <section class="earn" id="earnCard">
+        <div class="earn-head">
+          <span class="earn-label" id="earnLabel">今天已经赚到</span>
+          <span class="rate-pill" id="rateText">每秒 +¥0.00</span>
+        </div>
+        <div class="earn-value"><span class="cur">¥</span><span id="earned">0.00</span></div>
+        <p class="earn-goal" id="earnGoal">按天计薪</p>
+        <span class="credit-layer" id="creditLayer" aria-hidden="true"></span>
+      </section>
+
+      <section class="progress">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-meta">
+          <span id="progressLeft">今日进度 0%</span>
+          <span id="progressRight">预计 18:00 下班</span>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button class="btn primary" id="clockInBtn">上班打卡 ✨</button>
+        <button class="btn ghost" id="clockOutBtn" hidden>下班打卡 🌙</button>
+        <div class="action-note" id="actionNote" hidden>午休中 🍱</div>
+      </div>
+      <button class="early-link" id="earlyBtn" hidden>⏰ 提前到了？补录上班时间</button>
+
+      <section class="pet-zone">
+        <div class="speech" id="speech">早安呀，鲸鲸在等你打卡～</div>
+        <div class="pet-wrap">
+          <div class="pet-shadow"></div>
+          <img class="pet" id="pet" src="assets/pet.png" alt="小桌宠鲸鲸">
+          <span class="bento" id="petEmoji" aria-hidden="true">🍱</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot" id="foot">按天计薪 · 每天在岗 9 小时 · 午休 1.5 小时</footer>
+  </div>
+
+  <!-- 设置 -->
+  <section class="overlay" id="settingsPanel" hidden>
+    <header class="overlay-head">
+      <button class="back-btn" id="settingsClose" aria-label="返回">←</button>
+      <h2>设置</h2>
+      <button class="btn primary small" id="saveSettings">保存</button>
+    </header>
+    <div class="overlay-body">
+      <div class="group">
+        <h3>🌸 打个招呼</h3>
+        <label class="field"><span>你的昵称</span><input id="setNickname" maxlength="8" placeholder="小可爱"></label>
+        <label class="field"><span>桌宠名字</span><input id="setPetName" maxlength="6" placeholder="鲸鲸"></label>
+      </div>
+
+      <div class="group">
+        <h3>💰 按天计薪</h3>
+        <label class="field"><span>日薪 <small>元 / 天</small></span><input id="setDayRate" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="551.72"></label>
+        <p class="hint" id="dayRateHint"></p>
+      </div>
+
+      <div class="group">
+        <h3>⏰ 弹性打卡</h3>
+        <p class="hint">上下班各留一个弹性窗口，实际下班时间 = 上班时间 + 在岗时长。</p>
+        <div class="row">
+          <label class="field grow"><span>上班最早</span><input id="setFlexStart" type="time"></label>
+          <label class="field grow"><span>上班最晚</span><input id="setFlexEnd" type="time"></label>
+        </div>
+        <div class="row">
+          <label class="field grow"><span>下班最早</span><input id="setOffStart" type="time"></label>
+          <label class="field grow"><span>下班最晚</span><input id="setOffEnd" type="time"></label>
+        </div>
+        <p class="hint" id="flexHint"></p>
+      </div>
+
+      <div class="group">
+        <h3>🍱 午休时间</h3>
+        <div class="row">
+          <label class="field grow"><span>午休开始</span><input id="setLunchStart" type="time"></label>
+          <label class="field grow"><span>午休结束</span><input id="setLunchEnd" type="time"></label>
+        </div>
+        <p class="hint" id="lunchHint"></p>
+      </div>
+
+      <div class="group">
+        <h3>🎀 外观</h3>
+        <div class="field">
+          <span>主题色</span>
+          <div class="themes" id="themeGroup" role="radiogroup" aria-label="主题色"></div>
+        </div>
+        <div class="switch-row">
+          <div class="switch-text"><strong>提示音</strong><small>午休和下班时轻轻响一下</small></div>
+          <label class="switch"><input type="checkbox" id="setSound"><span class="track"></span></label>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>📅 今天 & 记录</h3>
+        <div class="stack">
+          <button class="btn ghost small block" id="openEarlyBtn">⏰ 补录今天上班时间</button>
+          <button class="btn ghost small block" id="openStatsBtn">📊 打开月统计</button>
+        </div>
+        <p class="hint">提前到但没开程序？补录后下班时间会提前同样时长。</p>
+      </div>
+
+      <div class="group">
+        <h3>🧹 数据</h3>
+        <button class="btn ghost small block" id="resetTodayBtn">重置今日打卡</button>
+        <p class="hint">所有设置和月统计都保存在手机本地，不会上传。清除 App 数据会一起清空。</p>
+      </div>
+
+      <p class="settings-error" id="settingsError" hidden></p>
+      <p class="settings-foot">按天计薪 · 每天在岗 9 小时 · 午休 1.5 小时</p>
+    </div>
+  </section>
+
+  <!-- 月统计 -->
+  <section class="overlay" id="statsPanel" hidden>
+    <header class="overlay-head">
+      <button class="back-btn" id="statsClose" aria-label="返回">←</button>
+      <h2>月统计</h2>
+      <button class="btn primary small" id="addMakeupBtn">＋ 补卡</button>
+    </header>
+    <div class="overlay-body">
+      <div class="stats-summary">
+        <div class="stats-main"><span>本月预计收入</span><strong id="statMoney">¥0.00</strong></div>
+        <div class="stats-mini"><span>出勤 <b id="statDays">0</b> 天</span><span>计薪 <b id="statHours">0</b> 小时</span></div>
+      </div>
+      <div class="month-bar">
+        <button class="month-btn" id="prevMonth">◀</button>
+        <span id="monthLabel">2026年11月</span>
+        <button class="month-btn" id="nextMonth">▶</button>
+      </div>
+      <div class="record-list" id="recordList"></div>
+      <p class="stats-tip">按天计薪：出勤天数 × 日薪。补卡记录可以删除，自动打卡记录只读。</p>
+    </div>
+  </section>
+
+  <!-- 补录上班时间 -->
+  <div class="modal" id="earlyModal" hidden>
+    <div class="modal-card">
+      <h3 id="earlyTitle">补录上班时间</h3>
+      <p>提前到了，但当时没打开 App？把实际到岗时间填进来吧。</p>
+      <label class="field"><span>实际到岗时间</span><input id="earlyTime" type="time"></label>
+      <p class="modal-tip">下班时间 = 到岗时间 + 9 小时，午休 1.5 小时照常扣除。</p>
+      <p class="modal-error" id="earlyError" hidden></p>
+      <div class="modal-actions">
+        <button class="btn ghost small" id="earlyCancel">取消</button>
+        <button class="btn primary small" id="earlyOk">确定补录</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 补卡 -->
+  <div class="modal" id="makeupModal" hidden>
+    <div class="modal-card">
+      <h3>补一天出勤</h3>
+      <p>选一个日期补卡，会按全天出勤加进月统计。</p>
+      <label class="field"><span>补卡日期</span><input id="makeupDate" type="date"></label>
+      <p class="modal-error" id="makeupError" hidden></p>
+      <div class="modal-actions">
+        <button class="btn ghost small" id="makeupCancel">取消</button>
+        <button class="btn primary small" id="makeupOk">确定补卡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 确认 -->
+  <div class="modal" id="confirmBox" hidden>
+    <div class="modal-card confirm-card">
+      <p id="confirmText">确定吗？</p>
+      <div class="modal-actions">
+        <button class="btn ghost small" id="confirmNo">再想想</button>
+        <button class="btn danger small" id="confirmYes">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="moment-banner" id="momentBanner" hidden>🍱 午休时间到！</div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <script src="js/calc.js"></script>
+  <script src="js/mobile.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "name": "offwork-countdown",
+  "productName": "下班倒计时",
+  "version": "1.0.0",
+  "description": "可爱风下班倒计时桌面小组件：按天计薪、弹性打卡、月统计补卡、小桌宠与每秒入账动效。",
+  "main": "main.js",
+  "author": "OffWork Countdown contributors",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:linux": "electron-builder --linux dir --x64 && sh scripts/package-linux.sh"
+  },
+  "devDependencies": {
+    "electron": "45.3.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.cute.offwork.widget",
+    "productName": "下班倒计时",
+    "electronVersion": "45.3.2",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "css/**/*",
+      "js/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "dir"
+      ],
+      "executableName": "offwork-countdown",
+      "category": "Utility",
+      "icon": "assets/icon.png"
+    }
+  }
+}

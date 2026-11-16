@@ -1,0 +1,50 @@
+下班倒计时 · Linux 版
+========================================
+
+这是 Linux x64 的图形化版本，基于 Electron。
+
+【从源码运行】
+需要 Node.js 20+。
+
+  cd Linux
+  npm install
+  npm start
+
+【打包】
+  cd Linux
+  npm install
+  npm run build:linux
+
+输出：
+  dist/linux-unpacked/
+  dist/offwork-countdown-linux-x64.tar.gz
+
+【从打包产物运行】
+  tar -xzf offwork-countdown-linux-x64.tar.gz
+  cd linux-unpacked
+  chmod +x 启动.sh offwork-countdown
+  ./启动.sh
+
+想加入应用菜单：./安装桌面图标.sh
+
+【数据位置】
+~/.config/offwork-widget/data/
+（config.json / today.json / history.json / window.json）
+
+【Linux 注意事项】
+- 透明无边框窗口需要桌面合成器（compositor）。
+  X11 一般没问题；部分 Wayland 环境可能不支持窗口透明，建议切到 X11 会话。
+- 托盘图标取决于桌面环境；没有托盘时程序会保留在任务栏。
+- 中文显示成方块时安装中文字体，例如：
+  sudo apt install fonts-noto-cjk
+- 如果 Electron 沙箱报错，运行：
+  ./offwork-countdown --no-sandbox
+- Ubuntu/Debian 常见运行库：
+  sudo apt install libnss3 libatk-bridge2.0-0 libgtk-3-0 \
+    libasound2 libxss1 libgbm1 libx11-xcb1
+
+【功能】
+- 按天计薪、弹性打卡、提前到补录
+- 午休 12:00–13:30 专属倒计时
+- 月统计 + 补卡
+- 小桌宠、每秒入账动效、可拖拽缩放、整体透明度
