@@ -10,16 +10,13 @@
 
 ## ⬇️ 下载
 
-到 [Releases](https://github.com/visk2088-stack/offwork-countdown/releases/latest) 选择对应平台：
-
 | 平台 | 安装包 | 说明 |
 | --- | --- | --- |
-| Android | `offwork-countdown-3.1.3-original-signed.apk` | **v3.1.3** · Android 15 及以上 |
-| Windows | `offwork-countdown-windows-x64-portable.exe` | 双击即用，免安装 |
-| Linux | `offwork-countdown-linux-x64.tar.gz` | 解压后运行 `./启动.sh` |
+| Android | [v3.1.3 APK](https://github.com/visk2088-stack/offwork-countdown/releases/download/v3.1.3/offwork-countdown-3.1.3-original-signed.apk) | **最新版** · Android 15 及以上 |
+| Windows | [单文件便携版](https://github.com/visk2088-stack/offwork-countdown/releases/download/v1.0.0/offwork-countdown-windows-x64-portable.exe) | 双击即用，免安装（v1.0.0） |
+| Linux | [x64 压缩包](https://github.com/visk2088-stack/offwork-countdown/releases/download/v1.0.0/offwork-countdown-linux-x64.tar.gz) | 解压后运行 `./启动.sh`（v1.0.0） |
 
-> [!IMPORTANT]
-> 手机上已装过旧版的话，直接打开新版 APK 选择「更新」。卸载旧版会清除本机的打卡记录。
+桌面端目前停在 v1.0.0，手机端已更新到 v3.1.3。只要 Android 新版，直接打开上面的 APK 选择「更新」；卸载旧版会清除本机打卡记录。
 
 ## ✨ 现在能做什么
 
