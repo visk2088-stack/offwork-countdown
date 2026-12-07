@@ -1,0 +1,27 @@
+import groovy.json.JsonSlurper
+
+// Verify the same offline data that is rendered in Settings. No JS runtime required.
+def notesFile = file('../assets/js/release-data.js')
+def verifyNotes = tasks.register('verifyReleaseNotes') {
+    group = 'verification'
+    inputs.file(notesFile)
+    doLast {
+        def match = notesFile.getText('UTF-8') =~ /(?s)^\s*window\.OFFWORK_RELEASE_NOTES\s*=\s*(\[.*\])\s*;\s*$/
+        if (!match.matches()) throw new GradleException('Expected release-data.js with one JSON array assignment')
+        def entries = new JsonSlurper().parseText(match.group(1))
+        def config = android.defaultConfig
+        if (!entries || entries[0].version != config.versionName || entries[0].code != config.versionCode)
+            throw new GradleException("Missing newest release notes for ${config.versionName} (${config.versionCode})")
+        def versions = [] as Set
+        int previous = Integer.MAX_VALUE
+        entries.each { e ->
+            if (!(e.code instanceof Integer) || e.code < 1 || e.code >= previous || !(e.version instanceof String) || !e.version.trim() || !versions.add(e.version))
+                throw new GradleException('Version entries must have unique versions and descending build codes')
+            previous = e.code
+            if (e.confirmed != true || ![e.changes,e.stack].every { list -> list instanceof List && !list.empty && list.every { it instanceof String && !it.trim().empty } })
+                throw new GradleException("${e.version}: confirm actual changes and technology stack before building release")
+        }
+        logger.lifecycle("Verified ${entries.size()} confirmed changelog entries for ${config.versionName} (${config.versionCode})")
+    }
+}
+tasks.matching { it.name == 'preReleaseBuild' }.configureEach { dependsOn(verifyNotes) }

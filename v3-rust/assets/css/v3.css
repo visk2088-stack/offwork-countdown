@@ -1,0 +1,212 @@
+/* 手机版补充样式：薪资、设置与底部导航。 */
+
+/* ---- 薪资页 ---- */
+.pay-view { display: flex; flex-direction: column; }
+.pay-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(10px + var(--safe-top)) 16px calc(var(--tab-h) + 26px + var(--safe-bottom));
+}
+.pay-scroll::-webkit-scrollbar { display: none; }
+.pay-view .page-title { margin: 8px 2px 2px; font-size: 21px; letter-spacing: .02em; color: var(--deep); }
+.page-sub { margin: 0 2px 12px; font-size: 12px; color: var(--ink2); }
+.pay-hero { margin-top: 4px; }
+.earn-glints {
+  position: relative;
+  flex: none;
+  align-self: center;
+  width: 18px;
+  height: 20px;
+  margin: -4px 0 0 3px;
+}
+.earn-glints::before, .earn-glints::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 15px;
+  background: #df961f;
+  clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
+}
+.earn-glints::after { width: 6px; height: 8px; bottom: 0; right: 0; background: var(--deep); }
+.credit-pop::before { content: "✦"; margin-right: 3px; color: #b87714; }
+.pay-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+.pay-cell {
+  padding: 13px 14px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pay-cell span { font-size: 11px; color: var(--ink2); }
+.pay-cell strong { font-family: var(--font-num); font-size: 18px; color: var(--deep); font-variant-numeric: tabular-nums; }
+.timeline-card { margin-top: 12px; padding: 15px 16px 13px; }
+.timeline-card h3 { margin: 0 0 12px; font-size: 13px; color: var(--deep); }
+.timeline {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .55);
+  box-shadow: inset 0 2px 4px rgba(70, 80, 150, .10);
+  overflow: visible;
+}
+.tl-seg { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+.tl-work { background: linear-gradient(90deg, var(--accent), var(--pink)); opacity: .85; }
+.tl-lunch { background: linear-gradient(90deg, var(--gold), #ffb36b); }
+.tl-flex { background: rgba(255, 255, 255, .9); border: 1.5px dashed var(--accent); }
+.tl-now {
+  position: absolute;
+  top: -5px;
+  width: 4px;
+  height: 24px;
+  margin-left: -2px;
+  border-radius: 4px;
+  background: var(--deep);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .85);
+}
+.tl-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 10.5px; color: var(--ink2); }
+.tl-legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+.dot-work { background: var(--accent); }
+.dot-lunch { background: var(--gold); }
+.dot-flex { background: #fff; border: 1.5px solid var(--accent); }
+.dot-now { background: var(--deep); }
+.center { text-align: center; }
+
+/* ---- 计件：首页直接输入 + 提交 ---- */
+.piece-stepper {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 9px;
+  padding: 10px 14px;
+  border-radius: 20px;
+}
+.piece-label { font-size: 12px; font-weight: 700; color: var(--ink2); }
+.piece-btn {
+  width: 38px;
+  height: 38px;
+  border: 2px solid rgba(255,255,255,.85);
+  border-radius: 50%;
+  background: rgba(255,255,255,.75);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--deep);
+  cursor: pointer;
+}
+.piece-btn:active { transform: scale(.92); }
+.piece-input {
+  width: 72px;
+  height: 42px;
+  padding: 0 8px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--field);
+  font-family: var(--font-num);
+  font-size: 19px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--deep);
+  outline: none;
+  font-variant-numeric: tabular-nums;
+}
+.piece-input:focus { border-color: var(--accent); background: #fff; }
+.piece-input::-webkit-outer-spin-button, .piece-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.piece-input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+.piece-unit { font-size: 13px; font-weight: 700; color: var(--ink2); margin-left: -6px; }
+.piece-submit {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--deep));
+  font-family: var(--font);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 10px 18px -10px var(--shadow);
+}
+.piece-submit:active { transform: scale(.95); }
+
+/* ---- 设置：时间预设 chips ---- */
+.material-options { grid-template-columns: repeat(3, 1fr); margin: 0; }
+.material-options label { position: relative; }
+.material-options input[type="radio"] {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+}
+.material-options span { height: 42px; }
+.material-options input:focus-visible + span { outline: 2px solid var(--deep); outline-offset: -2px; }
+.preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.preset-chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, .8);
+  background: rgba(255, 255, 255, .55);
+  font-family: var(--font);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--deep);
+  cursor: pointer;
+}
+.preset-chip:active { transform: scale(.95); }
+
+/* ---- dock 图标（我的 dock：emoji + 滑动药丸） ---- */
+.dock-icon { font-size: 19px; line-height: 1.15; filter: grayscale(.35); transition: filter .2s, transform .2s; }
+.tab.is-active .dock-icon { filter: none; transform: translateY(-1px) scale(1.12); }
+
+/* ---- 保存按钮：有未保存的改动时亮黄点（只剩右上角这一个保存入口） ---- */
+.save-btn { position: relative; }
+.save-btn.is-dirty::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff9f1c;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .9);
+}
+
+/* ---- 页面顶栏：跟 dock / 卡片同一套玻璃语言，不再是满宽白条 ---- */
+.page-head {
+  margin: calc(10px + var(--safe-top)) 16px 0;
+  padding: 10px 10px 10px 16px;
+  height: auto;
+  min-height: 56px;
+  border: 1px solid rgba(255,255,255,.62);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(255,255,255,.54), rgba(255,255,255,.22));
+  box-shadow:
+    0 18px 32px -22px rgba(42,54,112,.45),
+    inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter: saturate(1.5);
+  backdrop-filter: saturate(1.5);
+}
+.page-head .page-title h1 { font-size: 17px; }
+/* 保存 / 补卡：跟「补打卡」「确定」一样的蓝色渐变主按钮，不再是白底蓝字 */
+.save-btn {
+  background: linear-gradient(135deg, var(--accent), var(--deep));
+  border: none;
+  color: #fff;
+  box-shadow: 0 10px 18px -10px var(--shadow), inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+/* ---- 滑动切页时：dock 不接点击，玻璃降档保流畅 ---- */
+body.page-dragging #dock { pointer-events: none; }
+body.page-dragging .glass {
+  -webkit-backdrop-filter: saturate(1.25);
+  backdrop-filter: saturate(1.25);
+}

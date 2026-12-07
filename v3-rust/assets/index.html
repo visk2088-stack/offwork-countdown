@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="blueberry" data-material="clear">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f4ff">
+  <title>下班倒计时</title>
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/v3.css">
+</head>
+<body>
+  <div class="wallpaper" id="wallpaper" aria-hidden="true">
+    <div class="wallpaper-haze"></div>
+    <div class="wallpaper-noise"></div>
+  </div>
+
+  <div class="app" id="app" data-mode="ready">
+    <!-- 首页 -->
+    <section class="view view-home" id="homeView">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">🐋</span>
+          <div class="brand-text">
+            <strong>下班倒计时</strong>
+            <small id="dayPill">周一 · 11/16</small>
+          </div>
+        </div>
+        <button class="memo-chip glass" id="memoBtn" aria-label="备忘和提醒">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 20a2 2 0 0 0 4 0"/></svg>
+          <span id="memoLabel">加备忘</span>
+        </button>
+        <div class="status-chip" id="statusChip">
+          <span class="status-dot"></span>
+          <span id="statusChipText">工作中</span>
+        </div>
+      </header>
+
+      <main class="screen">
+        <p class="greeting" id="greetText">上午好呀，主人</p>
+
+        <section class="status">
+          <p class="stage-label" id="stageLabel">弹性上班 09:00 – 10:00</p>
+          <div class="clock" id="clock">--:--:--</div>
+          <div class="done-badge" id="doneBadge" hidden>🎉 下班啦</div>
+          <p class="stage-sub" id="stageSub">09:00 – 10:00 之间打卡都可以</p>
+        </section>
+
+        <section class="earn glass" id="earnCard">
+          <div class="earn-head">
+            <span class="earn-label" id="earnLabel">今天已经赚到</span>
+            <span class="rate-pill" id="rateText">每秒 +¥0.00</span>
+          </div>
+          <div class="earn-value"><span class="cur">¥</span><span id="earned">0.00</span><span class="earn-glints" aria-hidden="true"></span></div>
+          <p class="earn-goal" id="earnGoal">按天计薪</p>
+          <span class="credit-layer" id="creditLayer" aria-hidden="true"></span>
+        </section>
+
+        <div class="piece-stepper glass" id="pieceStepper" hidden>
+          <span class="piece-label">今日计件</span>
+          <button class="piece-btn" id="pieceMinus" aria-label="少一件">−</button>
+          <input class="piece-input" id="pieceCount" type="number" min="0" step="1" inputmode="numeric" value="0" aria-label="今日件数，直接输入">
+          <span class="piece-unit">件</span>
+          <button class="piece-btn" id="piecePlus" aria-label="多一件">＋</button>
+          <button class="piece-submit" id="pieceSubmitBtn">提交</button>
+        </div>
+
+        <section class="progress">
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-meta">
+            <span id="progressLeft">今日进度 0%</span>
+            <span id="progressRight">预计 18:00 下班</span>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button class="btn primary glass-btn" id="clockInBtn">上班打卡 ✨</button>
+          <button class="btn ghost glass-btn" id="clockOutBtn" hidden>下班打卡 🌙</button>
+          <div class="action-note" id="actionNote" hidden>午休中 🍱</div>
+        </div>
+        <button class="early-link" id="earlyBtn" hidden>⏰ 提前到了？补录上班时间</button>
+
+        <section class="pet-zone">
+          <div class="speech glass" id="speech">早安呀，主人～</div>
+          <div class="pet-wrap">
+            <img class="pet" id="pet" src="assets/pet.png" alt="小桌宠">
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot" id="foot">上下班、弹性窗口和午休全部自定义</footer>
+    </section>
+
+    <!-- 薪资：独立页面（保留 v2.1.2 的薪资页） -->
+    <section class="view page-view pay-view" id="payView" hidden>
+      <div class="pay-scroll">
+        <h2 class="page-title">💰 今天的薪资</h2>
+        <p class="page-sub" id="payStatus">还没打卡，钱还没开始跑哦</p>
+
+        <section class="earn glass pay-hero">
+          <div class="earn-head">
+            <span class="earn-label">今天已经赚到</span>
+            <span class="rate-pill" id="payPerSecond">每秒 +¥0.00</span>
+          </div>
+          <div class="earn-value"><span class="cur">¥</span><span id="payEarned">0.00</span><span class="earn-glints" aria-hidden="true"></span></div>
+          <p class="earn-goal" id="payDayRate">按天 ¥0.00 / 天</p>
+        </section>
+
+        <div class="pay-grid">
+          <div class="pay-cell glass"><span>每分钟</span><strong id="payPerMinute">¥0.00</strong></div>
+          <div class="pay-cell glass"><span>每小时</span><strong id="payPerHour">¥0.00</strong></div>
+          <div class="pay-cell glass"><span>上班</span><strong id="payClockIn">--:--</strong></div>
+          <div class="pay-cell glass"><span>预计下班</span><strong id="payOffAt">--:--</strong></div>
+        </div>
+
+        <section class="glass timeline-card">
+          <h3>🕒 今天的时间轴</h3>
+          <div class="timeline" id="timeline">
+            <div class="tl-seg tl-work" id="tlWorkSeg"></div>
+            <div class="tl-seg tl-lunch" id="tlLunchSeg"></div>
+            <div class="tl-seg tl-flex" id="tlFlexSeg"></div>
+            <div class="tl-now" id="tlNowMarker"></div>
+          </div>
+          <div class="tl-legend">
+            <span><i class="dot dot-work"></i>在岗</span>
+            <span><i class="dot dot-lunch"></i>午休</span>
+            <span><i class="dot dot-flex"></i>弹性窗口</span>
+            <span><i class="dot dot-now"></i>现在</span>
+          </div>
+          <p class="hint" id="tlHint">上班 09:00 – 下班 18:00 · 午休 12:00–13:30</p>
+        </section>
+
+        <div class="stack">
+          <button class="btn ghost small block" id="payEditBtn">✏️ 修改今天上班时间</button>
+          <button class="btn ghost small block" id="payMakeupBtn">＋ 补一天出勤</button>
+        </div>
+        <p class="hint center">所有时间都能在「设置」里自己调，改完立刻生效。</p>
+      </div>
+    </section>
+
+    <!-- 设置：独立页面（我的设计：固定头 + 右上角保存，无底部保存栏） -->
+    <section class="view page-view" id="settingsPanel" hidden>
+      <header class="page-head">
+        <div class="page-title">
+          <h1>设置</h1>
+          <small>所有时间都可以自己调试，保存后立刻生效</small>
+        </div>
+        <button class="save-btn" id="saveSettings">保存</button>
+      </header>
+
+      <div class="page-body">
+        <div class="glass group">
+          <h3>👤 我的资料</h3>
+          <label class="field"><span>你的昵称</span><input id="setNickname" maxlength="8" placeholder="主人"></label>
+          <label class="field"><span>桌宠名字</span><input id="setPetName" maxlength="12" placeholder="吃干饭的蓝色大肥鱼"></label>
+          <p class="hint">昵称会出现在首页问候和桌宠台词里；桌宠名字是它称呼自己。</p>
+        </div>
+
+        <div class="glass group">
+          <h3>💰 收入方式</h3>
+          <div class="segmented" id="payModeGroup" role="radiogroup" aria-label="收入方式">
+            <label><input type="radio" name="payMode" value="day" checked><span>日薪</span></label>
+            <label><input type="radio" name="payMode" value="month"><span>月薪</span></label>
+            <label><input type="radio" name="payMode" value="year"><span>年薪</span></label>
+            <label><input type="radio" name="payMode" value="hour"><span>时薪</span></label>
+            <label><input type="radio" name="payMode" value="piece"><span>计件</span></label>
+          </div>
+
+          <label class="field" id="dayRateField">
+            <span>日薪 <small>元 / 天</small></span>
+            <input id="setDayRate" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="551.72">
+          </label>
+          <label class="field" id="monthlySalaryField" hidden>
+            <span>月薪 <small>元 / 月</small></span>
+            <input id="setMonthlySalary" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="10000">
+          </label>
+          <label class="field" id="annualSalaryField" hidden>
+            <span>年薪 <small>元 / 年</small></span>
+            <input id="setAnnualSalary" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="120000">
+          </label>
+          <label class="field" id="hourlyRateField" hidden>
+            <span>时薪 <small>元 / 小时</small></span>
+            <input id="setHourlyRate" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="60">
+          </label>
+          <label class="field" id="pieceRateField" hidden>
+            <span>单件工资 <small>元 / 件</small></span>
+            <input id="setPieceRate" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="10">
+          </label>
+          <label class="field" id="workDaysField" hidden>
+            <span>每月计薪天数 <small>天 / 月</small></span>
+            <input id="setWorkDays" type="number" min="1" max="31" step="0.25" inputmode="decimal" placeholder="21.75">
+          </label>
+          <p class="hint" id="payHint"></p>
+        </div>
+
+        <div class="glass group">
+          <h3>⏰ 工作节奏</h3>
+          <p class="hint">上下班时间、弹性窗口和午休都可以任意设置；时间先后不再强制，按你的实际节奏计算。</p>
+          <div class="preset-row" id="presetGroup">
+            <button type="button" class="preset-chip" data-preset="09:00|10:00|18:00|19:00">9–10 点上班</button>
+            <button type="button" class="preset-chip" data-preset="08:00|09:00|17:00|18:00">8–9 点上班</button>
+            <button type="button" class="preset-chip" data-preset="09:30|10:30|18:30|19:30">9:30–10:30 上班</button>
+            <button type="button" class="preset-chip" data-preset="10:00|11:00|19:00|20:00">10–11 点上班</button>
+          </div>
+          <div class="row">
+            <label class="field grow"><span>上班开始</span><input id="setFlexStart" type="text" readonly class="custom-time-input" data-label="上班开始时间"></label>
+            <label class="field grow"><span>最晚上班</span><input id="setFlexEnd" type="text" readonly class="custom-time-input" data-label="最晚上班时间"></label>
+          </div>
+          <div class="row">
+            <label class="field grow"><span>下班时间</span><input id="setOffStart" type="text" readonly class="custom-time-input" data-label="下班时间"></label>
+            <label class="field grow"><span>最晚下班</span><input id="setOffEnd" type="text" readonly class="custom-time-input" data-label="最晚下班时间"></label>
+          </div>
+          <p class="hint" id="flexHint"></p>
+        </div>
+
+        <div class="glass group">
+          <h3>🍱 午休时间</h3>
+          <div class="row">
+            <label class="field grow"><span>午休开始</span><input id="setLunchStart" type="text" readonly class="custom-time-input" data-label="午休开始时间"></label>
+            <label class="field grow"><span>午休结束</span><input id="setLunchEnd" type="text" readonly class="custom-time-input" data-label="午休结束时间"></label>
+          </div>
+          <p class="hint" id="lunchHint"></p>
+        </div>
+
+        <div class="glass group">
+          <h3>🔔 通知与提醒权限</h3>
+          <p class="hint">每天弹性上班开始时提醒打卡。上班打卡后，按实际到岗时间计算，预计下班前 5 分钟再次提醒。</p>
+          <div class="permission-row">
+            <div class="permission-text">
+              <strong>系统通知</strong>
+              <small id="notifyStatus">检查中…</small>
+            </div>
+            <button class="mini-btn" id="notifyPermissionBtn">去开启</button>
+          </div>
+          <div class="permission-row">
+            <div class="permission-text">
+              <strong>精确提醒</strong>
+              <small id="exactStatus">检查中…</small>
+            </div>
+            <button class="mini-btn" id="exactPermissionBtn">去设置</button>
+          </div>
+          <button class="btn ghost small block" id="testNotificationBtn">发送测试通知</button>
+          <p class="hint" id="notificationHint">
+            App 外提醒需要系统通知权限；精确提醒权限可以避免通知延迟。
+          </p>
+        </div>
+
+        <div class="glass group">
+          <h3>🎨 主题与壁纸</h3>
+          <div class="field">
+            <span id="materialLabel">界面材质</span>
+            <div class="segmented material-options" id="materialGroup" role="radiogroup" aria-labelledby="materialLabel">
+              <label><input type="radio" name="material" value="opaque"><span>不透明</span></label>
+              <label><input type="radio" name="material" value="clear" checked><span>透明玻璃</span></label>
+              <label><input type="radio" name="material" value="frosted"><span>磨砂玻璃</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <span>主题色</span>
+            <div class="themes" id="themeGroup" role="radiogroup" aria-label="主题色"></div>
+          </div>
+
+          <div class="field">
+            <span>壁纸</span>
+            <div class="wallpaper-grid" id="wallpaperGroup" role="radiogroup" aria-label="壁纸"></div>
+          </div>
+          <input id="wallpaperInput" type="file" accept="image/*" hidden>
+          <div class="row">
+            <button class="btn ghost small grow" id="pickWallpaper">🖼 从相册选择</button>
+            <button class="btn ghost small grow" id="clearWallpaper">恢复预设</button>
+          </div>
+          <p class="hint">自定义图片会压缩后保存在本机，不会上传。</p>
+
+        </div>
+
+        <div class="glass group">
+          <h3>🎵 工作提示音</h3>
+          <div class="switch-row">
+            <div class="switch-text"><strong>到点响铃</strong><small>打卡提醒、午休、下午上班和下班</small></div>
+            <label class="switch"><input type="checkbox" id="setSound" aria-label="到点响铃"><span class="track"></span></label>
+          </div>
+          <div id="soundOptions">
+            <div class="segmented" id="soundModeGroup" role="radiogroup" aria-label="提示音来源">
+              <label><input type="radio" name="soundMode" value="default" checked><span>内置轻铃</span></label>
+              <label><input type="radio" name="soundMode" value="file"><span>手机音频</span></label>
+              <label><input type="radio" name="soundMode" value="melody"><span>自编旋律</span></label>
+            </div>
+            <div id="soundFileOptions" hidden>
+              <input id="soundFileInput" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav,.flac" hidden>
+              <button type="button" class="btn ghost small block" id="pickSoundFile">选择手机里的音频</button>
+              <p class="hint" id="soundFileName"></p>
+            </div>
+            <label id="soundMelodyField" class="field" hidden>
+              <span>简谱 · 1 到 7 分别对应 do 到 si</span>
+              <input id="soundNotes" type="text" inputmode="numeric" maxlength="8" placeholder="输入 1～8 个音符，例如 1353">
+            </label>
+            <button type="button" class="btn ghost small block" id="previewSound">♪ 试听</button>
+          </div>
+        </div>
+
+        <div class="glass group">
+          <h3>📅 今天 & 记录</h3>
+          <div class="stack">
+            <button class="btn ghost small block" id="openEarlyBtn">⏰ 补录今天上班时间</button>
+            <button class="btn ghost small block" id="openStatsBtn">📊 打开月统计</button>
+          </div>
+          <p class="hint">提前到但没开程序？补录后下班时间会提前同样时长。</p>
+        </div>
+
+        <div class="glass group">
+          <h3>🧹 数据</h3>
+          <button class="btn ghost small block" id="resetTodayBtn">重置今日打卡</button>
+          <p class="hint">设置、今天打卡、月统计全部保存在手机本地。清除 App 数据会一起清空。</p>
+          <div class="stack">
+            <button type="button" class="btn ghost small block" id="backupExport">导出数据备份</button>
+            <button type="button" class="btn ghost small block" id="backupPick">选择备份并预览</button>
+            <input id="backupFile" type="file" accept="application/json,.json" hidden>
+            <p class="hint" id="backupStatus" role="status" aria-live="polite">同签名覆盖升级会沿用原记录。跨设备可选择备份 JSON，确认后合并，同一条记录以本机为准。</p>
+            <div id="backupActions" hidden><button type="button" class="mini-btn" id="backupApply">确认合并并刷新</button> <button type="button" class="mini-btn" id="backupCancel">取消</button></div>
+          </div>
+        </div>
+
+        <p class="settings-error" id="settingsError" hidden></p>
+        <details class="glass group" id="releaseNotes">
+          <summary id="releaseSummary">更新日志</summary>
+          <div id="releaseEntries"></div>
+        </details>
+      </div>
+    </section>
+
+
+    <!-- 月统计：独立页面 -->
+    <section class="view page-view" id="statsPanel" hidden>
+      <header class="page-head">
+        <button class="icon-btn back-btn" id="statsClose" aria-label="返回首页">←</button>
+        <div class="page-title">
+          <h1>月统计</h1>
+          <small id="statsPayLabel">按天计薪</small>
+        </div>
+        <button class="save-btn" id="addMakeupBtn">＋ 补卡</button>
+      </header>
+
+      <div class="page-body">
+        <div class="stats-summary glass">
+          <div class="stats-main"><span>本月总收入</span><strong id="statMoney">¥0.00</strong></div>
+          <div class="stats-mini"><span>出勤 <b id="statDays">0</b> 天</span><span>计薪 <b id="statHours">0</b> 小时</span></div>
+          <div class="stats-extra-line" id="statsExtraLine">额外收入 +¥0.00</div>
+        </div>
+        <div class="month-bar glass">
+          <button class="month-btn" id="prevMonth">◀</button>
+          <span id="monthLabel">2026年11月</span>
+          <button class="month-btn" id="nextMonth">▶</button>
+        </div>
+        <div class="extra-card glass">
+          <div class="extra-head">
+            <div>
+              <h3>额外收入</h3>
+              <small id="extraSummary">本月额外收入 ¥0.00</small>
+            </div>
+            <button class="mini-btn" id="addExtraBtn" type="button">＋ 添加</button>
+          </div>
+          <div class="extra-list" id="extraList"></div>
+        </div>
+        <div class="record-list" id="recordList"></div>
+        <p class="stats-tip">补卡按填的上班时长和收入计入统计。补卡记录可以编辑、删除，自动打卡记录只读。</p>
+      </div>
+    </section>
+
+    <!-- 底部 dock 栏（保留我的 dock：首页 / 薪资 / 月统计 / 设置） -->
+    <nav class="tabbar glass dock" id="dock" aria-label="底部导航">
+      <span class="tab-liquid" id="dockPill" aria-hidden="true"></span>
+      <button class="tab dock-btn is-active" id="tabHome" data-view="home" aria-label="首页"><span class="dock-icon">🏠</span><span>首页</span></button>
+      <button class="tab dock-btn" id="tabPay" data-view="pay" aria-label="薪资"><span class="dock-icon">💰</span><span>薪资</span></button>
+      <button class="tab dock-btn" id="tabStats" data-view="stats" aria-label="月统计"><span class="dock-icon">📊</span><span>月统计</span></button>
+      <button class="tab dock-btn" id="tabSettings" data-view="settings" aria-label="设置"><span class="dock-icon">⚙️</span><span>设置</span></button>
+    </nav>
+  </div>
+
+  <!-- 备忘 / 提醒 -->
+  <div class="modal" id="reminderModal" hidden>
+    <div class="modal-card glass reminder-card">
+      <div class="reminder-head">
+        <div>
+          <h3>备忘 & 提醒</h3>
+          <p>到点后，App 在后台会发系统通知；开着 App 时由桌宠提醒你。</p>
+        </div>
+        <button class="icon-btn" id="reminderClose" aria-label="关闭">✕</button>
+      </div>
+
+      <form id="reminderForm">
+        <label class="field"><span>提醒内容</span>
+          <input id="reminderText" maxlength="60" placeholder="例如：17:50 收快递 / 喝水 / 提交周报">
+        </label>
+        <label class="field"><span>提醒时间</span>
+          <input id="reminderAt" type="datetime-local">
+        </label>
+        <div class="quick-row" aria-label="快捷时间">
+          <button type="button" data-minutes="5">+5 分钟</button>
+          <button type="button" data-minutes="15">+15 分钟</button>
+          <button type="button" data-minutes="30">+30 分钟</button>
+          <button type="button" data-minutes="60">+1 小时</button>
+        </div>
+        <p class="hint" id="reminderHint">提醒内容只保存在本机，不会上传。</p>
+        <p class="modal-error" id="reminderError" hidden></p>
+        <div class="modal-actions">
+          <button class="btn ghost small" type="button" id="reminderCancel">关闭</button>
+          <button class="btn primary small" type="submit">添加提醒</button>
+        </div>
+      </form>
+
+      <div class="reminder-list" id="reminderList"></div>
+    </div>
+  </div>
+
+  <!-- 补录上班时间 -->
+  <div class="modal" id="earlyModal" hidden>
+    <div class="modal-card glass early-card">
+      <h3 id="earlyTitle">补录上班时间</h3>
+      <p>提前到了，但当时没打开 App？把实际到岗时间填进来吧。</p>
+      <div class="time-picker">
+        <div class="time-display">
+          <span id="earlyHourDisplay">09</span><em>:</em><span id="earlyMinuteDisplay">00</span>
+        </div>
+        <div class="time-wheel-shell">
+          <div class="time-wheel" id="earlyHourWheel" aria-label="小时"></div>
+          <div class="time-wheel" id="earlyMinuteWheel" aria-label="分钟"></div>
+          <div class="time-band" aria-hidden="true"></div>
+        </div>
+        <div class="time-wheel-labels" aria-hidden="true"><span>时</span><span>分</span></div>
+        <div class="time-quick" id="earlyQuickTimes">
+          <button type="button" data-min="480">08:00</button>
+          <button type="button" data-min="510">08:30</button>
+          <button type="button" data-min="540">09:00</button>
+          <button type="button" data-min="570">09:30</button>
+          <button type="button" data-min="600">10:00</button>
+          <button type="button" data-min="720">12:00</button>
+        </div>
+      </div>
+      <p class="modal-tip" id="earlyTip">下班时间 = 到岗时间 + 自定义在岗时长，午休按自定义时长扣除。</p>
+      <p class="modal-error" id="earlyError" hidden></p>
+      <div class="modal-actions">
+        <button class="btn ghost small" id="earlyCancel">取消</button>
+        <button class="btn primary small" id="earlyOk">确定补录</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 自适应时间滚轮 -->
+  <div class="modal" id="timePickerModal" hidden>
+    <div class="modal-card glass time-picker-card">
+      <h3 id="timePickerTitle">设置时间</h3>
+      <p class="modal-tip" id="timePickerTip">滚动选择小时和分钟，点确定写回设置。</p>
+      <div class="time-picker">
+        <div class="time-display">
+          <span id="timePickerHourDisplay">09</span><em>:</em><span id="timePickerMinuteDisplay">00</span>
+        </div>
+        <div class="time-wheel-shell">
+          <div class="time-wheel" id="timePickerHourWheel" aria-label="小时"></div>
+          <div class="time-wheel" id="timePickerMinuteWheel" aria-label="分钟"></div>
+          <div class="time-band" aria-hidden="true"></div>
+        </div>
+        <div class="time-wheel-labels" aria-hidden="true"><span>时</span><span>分</span></div>
+        <div class="time-quick" id="timePickerQuick">
+          <button type="button" data-min="480">08:00</button>
+          <button type="button" data-min="540">09:00</button>
+          <button type="button" data-min="720">12:00</button>
+          <button type="button" data-min="780">13:00</button>
+          <button type="button" data-min="1080">18:00</button>
+          <button type="button" data-min="1140">19:00</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost small" id="timePickerCancel">取消</button>
+        <button class="btn primary small" id="timePickerOk">确定</button>
+      </div>
+    </div>
+  </div>
+  <!-- 补卡 -->
+  <div class="modal" id="makeupModal" hidden>
+    <div class="modal-card glass makeup-card">
+      <div class="makeup-title">
+        <div>
+          <h3 id="makeupTitle">补一天出勤</h3>
+          <p id="makeupSub">选一个日期，填当天上了多久、赚了多少。</p>
+        </div>
+        <span class="makeup-icon">📅</span>
+      </div>
+
+      <div class="makeup-calendar">
+        <div class="cal-head">
+          <button class="cal-nav" type="button" id="makeupPrev" aria-label="上个月">‹</button>
+          <strong id="makeupMonthLabel">2026年11月</strong>
+          <button class="cal-nav" type="button" id="makeupNext" aria-label="下个月">›</button>
+        </div>
+        <div class="cal-week" aria-hidden="true">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="cal-grid" id="makeupCalendar"></div>
+        <div class="cal-selected">
+          <span>已选日期</span>
+          <strong id="makeupSelectedLabel">今天</strong>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="field grow"><span>上班时长 <small>小时 · 半小时起</small></span><input id="makeupHours" type="number" inputmode="decimal" step="0.5" min="0" max="24"></label>
+        <label class="field grow"><span>当天收入 <small>元</small></span><input id="makeupPay" type="number" inputmode="decimal" step="0.01" min="0" placeholder="自动计算"></label>
+      </div>
+      <p class="hint" id="makeupPayHint">收入按当前薪资方式自动算好，可以直接改。</p>
+
+      <p class="modal-error" id="makeupError" hidden></p>
+      <div class="modal-actions">
+        <button class="btn ghost small" id="makeupCancel">取消</button>
+        <button class="btn primary small" id="makeupOk">确定补卡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 额外收入 -->
+  <div class="modal" id="extraModal" hidden>
+    <div class="modal-card glass extra-modal-card">
+      <h3>添加额外收入</h3>
+      <p id="extraMonthHint">2026年11月</p>
+      <label class="field"><span>收入来源</span><input id="extraSource" maxlength="20" placeholder="例如：兼职 / 报销 / 红包"></label>
+      <label class="field"><span>金额</span><input id="extraAmount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00"></label>
+      <p class="hint">额外收入会单独列出，并计入本月总收入。</p>
+      <p class="modal-error" id="extraError" hidden></p>
+      <div class="modal-actions">
+        <button class="btn ghost small" id="extraCancel">取消</button>
+        <button class="btn primary small" id="extraOk">添加</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 确认 -->
+  <dialog id="punchReminder" class="modal-card glass confirm-card" aria-labelledby="punchReminderTitle">
+    <h3 id="punchReminderTitle">打卡提醒</h3>
+    <p id="punchReminderBody"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn ghost small" id="dismissPunchReminder">稍后</button>
+      <button type="button" class="btn primary small" id="goPunch">去打卡</button>
+    </div>
+  </dialog>
+
+  <div class="modal" id="confirmBox" hidden>
+    <div class="modal-card glass confirm-card">
+      <p id="confirmText">确定吗？</p>
+      <div class="modal-actions">
+        <button class="btn ghost small" id="confirmNo">再想想</button>
+        <button class="btn danger small" id="confirmYes">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="moment-banner" id="momentBanner" hidden>🍱 午休时间到！</div>
+
+  <script src="js/rust-core.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/chime.js"></script>
+  <script src="js/business-bridge.js"></script>
+  <script src="js/dock-bridge.js"></script>
+  <script src="js/release-data.js"></script>
+  <script src="js/release-notes.js"></script>
+  <script src="js/live-countdown.js"></script>
+  <script src="js/backup-model.js"></script>
+  <script src="js/backup-store.js"></script>
+  <script src="js/backup-ui.js"></script>
+  <script src="js/mobile.js"></script>
+</body>
+</html>

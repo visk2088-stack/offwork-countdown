@@ -1,0 +1,78 @@
+plugins {
+    id 'com.android.application' version '9.1.1'
+}
+
+def nativeAbis = ['arm64-v8a', 'x86_64']
+def nativeOutput = layout.buildDirectory.dir('generated/rust/jniLibs')
+def rustTarget = layout.buildDirectory.dir('cargo-target')
+def coreDir = file('../core')
+def sdkDir = androidComponents.sdkComponents.sdkDirectory
+
+android {
+    namespace = 'com.offwork.countdown'
+    compileSdk = 37
+    ndkVersion = '28.2.13676358'
+    defaultConfig {
+        applicationId = 'com.cute.offwork.widget.v3'
+        minSdk = 35
+        targetSdk = 37
+        versionCode = 32
+        versionName = '3.1.3'
+        ndk { abiFilters.addAll(nativeAbis) }
+    }
+    buildTypes {
+        docktest {
+            initWith debug
+            applicationIdSuffix = '.docktest'
+            matchingFallbacks = ['debug']
+        }
+    }
+    flavorDimensions += 'edition'
+    productFlavors {
+        hyperos4 {
+            dimension = 'edition'
+            minSdk = 37
+            targetSdk = 37
+            versionNameSuffix = '-hyperos4'
+        }
+        universal {
+            dimension = 'edition'
+            minSdk = 35
+            targetSdk = 36
+            versionNameSuffix = '-universal'
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    sourceSets.main {
+        manifest.srcFile 'src/main/AndroidManifest.xml'
+        java.srcDirs = ['src/main/java']
+        assets.srcDirs = ['../assets']
+        jniLibs.srcDir(nativeOutput.get().asFile)
+    }
+    packaging.jniLibs.useLegacyPackaging = false
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.17.0'
+}
+
+// Let Cargo track Rust inputs, including changes to the toolchain and path dependencies.
+def nativeBuild = tasks.register('buildRustJni', Exec) {
+    workingDir coreDir
+    def output = nativeOutput.get().asFile
+    environment 'CARGO_TARGET_DIR', rustTarget.get().asFile.absolutePath
+    doFirst {
+        def ndkDir = new File(sdkDir.get().asFile, "ndk/${android.ndkVersion}")
+        if (!new File(ndkDir, 'source.properties').isFile()) {
+            throw new GradleException("Install sdkmanager 'ndk;${android.ndkVersion}' in ${sdkDir.get().asFile}")
+        }
+        environment 'ANDROID_NDK_HOME', ndkDir.absolutePath
+    }
+    commandLine(['cargo', 'ndk'] + nativeAbis.collectMany { ['-t', it] } +
+            ['--platform', '35', '-o', output.absolutePath, 'build', '--release', '--locked'])
+}
+tasks.named('preBuild').configure { dependsOn(nativeBuild) }
+apply from: 'release-notes.gradle'

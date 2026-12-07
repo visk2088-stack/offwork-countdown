@@ -1,0 +1,5 @@
+﻿android/build/
+android/.gradle/
+core/target/
+android/local.properties
+__pycache__/
