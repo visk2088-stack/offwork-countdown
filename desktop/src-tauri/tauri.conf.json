@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Offwork Widget",
+  "version": "2.1.0",
+  "identifier": "com.offwork.desktop.widget",
+  "build": { "devUrl": "http://127.0.0.1:1420", "beforeDevCommand": "npm run dev", "beforeBuildCommand": "npm run build", "frontendDist": "../dist" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{"label":"main","title":"下班倒计时","width":244,"height":98,"resizable":false,"decorations":false,"transparent":true,"shadow":false,"skipTaskbar":true,"visible":false,"focus":false,"alwaysOnTop":true}],
+    "security": {"csp":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'","capabilities":[{"identifier":"widget-local","windows":["main","settings"],"permissions":["core:event:allow-listen","core:event:allow-unlisten"]}]}
+  },
+  "bundle": {"active":false,"icon":["icons/icon.ico","icons/icon.png"]}
+}
