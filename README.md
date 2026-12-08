@@ -8,7 +8,7 @@
   <img alt="许可" src="https://img.shields.io/badge/license-MIT-blue">
 </p>
 
-<p align="center"><img src="docs/screenshots/mobile-home.png" width="300" alt="手机首页"></p>
+<p align="center"><img src="docs/screenshots/mobile-home.png" width="330" alt="手机首页"></p>
 
 ## ⬇️ 下载
 
