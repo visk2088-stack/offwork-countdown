@@ -8,7 +8,7 @@
   <img alt="许可" src="https://img.shields.io/badge/license-MIT-blue">
 </p>
 
-![手机首页](docs/screenshots/mobile-home.png)
+<p align="center"><img src="docs/screenshots/mobile-home.png" width="300" alt="手机首页"></p>
 
 ## ⬇️ 下载
 
@@ -27,7 +27,7 @@
 
 | 极简微仪表 | 大字条形 | 摸鱼小桌宠 |
 | --- | --- | --- |
-| ![微仪表](docs/screenshots/desktop-card.png) | ![大字条](docs/screenshots/desktop-strip.png) | ![桌宠](docs/screenshots/desktop-pet.png) |
+| <img src="docs/screenshots/desktop-card.png" width="260"> | <img src="docs/screenshots/desktop-strip.png" width="260"> | <img src="docs/screenshots/desktop-pet.png" width="150"> |
 
 - **三种外观**：244 × 98 微仪表、288 × 58 大字条、164 × 192 小桌宠。切换时窗口底部中心保持在原处，不会在屏幕上乱跳。
 - **桌宠随状态换姿势**：工作、午休、最后 30 分钟冲刺、下班、加班各有一套表情，午休时还会告诉你还剩多久。
@@ -37,7 +37,7 @@
 - **防社死**：`Alt+H` 一秒把金额打成 `¥ ***.***`，快捷键和隐私状态都能记住。
 - **托盘常驻**：左键显示/隐藏，右键切换外观、置顶、开机自启、打开设置或退出。
 
-![设置窗口](docs/screenshots/desktop-settings.png)
+<img src="docs/screenshots/desktop-settings.png" width="380" alt="设置窗口">
 
 ## 📱 手机应用
 
