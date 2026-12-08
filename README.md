@@ -14,12 +14,12 @@
 
 | 平台 | 版本 | 安装包 |
 | --- | --- | --- |
-| Windows 64 位 | 2.1.0 | [桌面挂件](https://github.com/visk2088-stack/offwork-countdown/releases/latest) |
+| Windows 64 位 | 2.1.0 | [安装包（推荐）](https://github.com/visk2088-stack/offwork-countdown/releases/download/v2.1.0-desktop/Offwork-Widget-2.1.0-Setup.exe) · [免安装版](https://github.com/visk2088-stack/offwork-countdown/releases/download/v2.1.0-desktop/Offwork-Widget-2.1.0-Windows-x64.zip) |
 | 小米 / Redmi（Android 17） | 3.1.3 | [澎湃专版 APK](https://github.com/visk2088-stack/offwork-countdown/releases/download/v3.1.3/offwork-countdown-3.1.3-hyperos4.apk) |
 | 各品牌 Android 15+ | 3.1.3 | [通用版 APK](https://github.com/visk2088-stack/offwork-countdown/releases/download/v3.1.3/offwork-countdown-3.1.3-universal.apk) |
 | 想自己改 | 1.0.0 | [基础版 APK](https://github.com/visk2088-stack/offwork-countdown/releases/download/v1.0.0/offwork-countdown-android.apk) |
 
-桌面版解压后运行 EXE，旁边保留 `WebView2Loader.dll`。手机上装过旧版的话，直接覆盖安装即可，打卡记录会保留。
+Windows 安装包双击安装，会在桌面和开始菜单生成快捷方式，可在「设置 → 应用」里卸载，不需要管理员权限。免安装版解压后运行 EXE，旁边保留 `WebView2Loader.dll`。手机上装过旧版的话，直接覆盖安装即可，打卡记录会保留。
 
 ## 🖥️ 桌面挂件
 
